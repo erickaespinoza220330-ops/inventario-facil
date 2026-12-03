@@ -1,0 +1,849 @@
+
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Distribución principal */
+.contenedor {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Menú lateral */
+.menu {
+    width: 240px;
+    background-color: #1e293b;
+    color: white;
+    padding: 25px 20px;
+}
+
+.menu h2 {
+    font-size: 22px;
+    margin-bottom: 35px;
+}
+
+.menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    background-color: #334155;
+    color: white;
+}
+
+/* Contenido */
+.contenido {
+    flex: 1;
+    padding: 35px;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #64748b;
+}
+
+/* Tarjetas de resumen */
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.tarjeta p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* Tabla de productos */
+.productos {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.productos h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #f8fafc;
+    color: #475569;
+    text-align: left;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 768px) {
+    .contenedor {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+    }
+
+    .menu nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .contenido {
+        padding: 20px;
+    }
+
+    .resumen {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
+
+.alertas {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.alertas h2 {
+    margin-bottom: 15px;
+}
+
+.alertas p {
+    background-color: #fff7ed;
+    color: #c2410c;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 8px;
+}
+
+.reportes {
+    margin-top: 25px;
+}
+
+.reportes p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.btn-reporte {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-reporte:hover {
+    background-color: #1d4ed8;
+}
+
+
+
+/* MEJORAS VISUALES DEL SISTEMA */
+
+/* Formularios e inputs */
+input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    margin: 4px;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 4px #93c5fd;
+}
+
+/* Botones */
+button {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+/* Botones de acciones */
+.btn-entrada {
+    background: #16a34a;
+    color: white;
+}
+
+.btn-salida {
+    background: #e69b20;
+    color: white;
+}
+
+.btn-eliminar {
+    background: #dc2626;
+    color: white;
+}
+
+.btn-reporte {
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: #e2e8f0;
+    color: #1e293b;
+    padding: 13px;
+    text-align: left;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+    background: #f1f5f9;
+}
+
+
+/* =================================
+   TEMA NAVIDAD ELEGANTE
+   INVENTARIO FACIL
+================================= */
+
+:root {
+    --morado: #211638;
+    --azul: #344B8E;
+    --negro: #111827;
+    --lavanda: #E8E7F2;
+    --lila: #C9B8E8;
+    --blanco: #FFFFFF;
+    --gris: #64748B;
+}
+
+/* Fondo general */
+body {
+    background: #F2F0F8;
+    color: var(--negro);
+}
+
+/* Menú lateral */
+.sidebar,
+.menu-lateral,
+aside {
+    background: var(--morado);
+    color: var(--blanco);
+}
+
+/* Enlaces del menú */
+.sidebar a,
+.menu-lateral a,
+aside a {
+    color: #E8E7F2;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.menu-lateral a:hover,
+aside a:hover {
+    background: var(--azul);
+    color: var(--blanco);
+    border-radius: 6px;
+}
+
+/* Encabezados */
+h1, h2 {
+    color: var(--morado);
+}
+
+h3 {
+    color: var(--azul);
+}
+
+/* Tarjetas */
+.tarjeta {
+    background: var(--blanco);
+    border: 1px solid #E2DCEF;
+    border-left: 5px solid var(--azul);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(33, 22, 56, 0.10);
+}
+
+.tarjeta h3 {
+    color: var(--gris);
+}
+
+.tarjeta p {
+    color: var(--morado);
+}
+
+/* Secciones */
+.productos {
+    background: var(--blanco);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(33, 22, 56, 0.07);
+    margin-bottom: 22px;
+}
+
+/* Campos de texto */
+input {
+    background: var(--blanco);
+    color: var(--negro);
+    border: 1px solid #C9B8E8;
+}
+
+input:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 5px rgba(52, 75, 142, 0.25);
+}
+
+/* Botones generales */
+button {
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+/* Botones de acciones */
+.btn-entrada {
+    background: #344B8E;
+    color: white;
+}
+
+.btn-salida {
+    background: #8B72B5;
+    color: white;
+}
+
+.btn-eliminar {
+    background: #343044;
+    color: white;
+}
+
+.btn-reporte {
+    background: var(--morado);
+    color: white;
+    border: 1px solid var(--lila);
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+/* Tabla */
+table {
+    background: var(--blanco);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background: var(--morado);
+    color: var(--blanco);
+}
+
+td {
+    color: var(--negro);
+    border-bottom: 1px solid var(--lavanda);
+}
+
+tr:hover {
+    background: #F4F0FA;
+}
+
+/* Detalles navideños discretos */
+.reportes h2::after {
+    content: "  ✦";
+    color: #A58ACB;
+}
+
+h1::after {
+    content: "  ❄";
+    color: #8A9ED6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section, header {
+    scroll-margin-top: 20px;
+}
+
+
+/* COPITOS DE NIEVE ANIMADOS */
+
+.nieve-fondo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.nieve-fondo span {
+    position: absolute;
+    top: -30px;
+    color: #8296D1;
+    opacity: 0.35;
+    font-size: 18px;
+    animation: caerNieve linear infinite;
+}
+
+.nieve-fondo span:nth-child(1) {
+    left: 5%;
+    animation-duration: 12s;
+}
+
+.nieve-fondo span:nth-child(2) {
+    left: 15%;
+    animation-duration: 16s;
+    animation-delay: 3s;
+}
+
+.nieve-fondo span:nth-child(3) {
+    left: 28%;
+    animation-duration: 14s;
+    animation-delay: 1s;
+}
+
+.nieve-fondo span:nth-child(4) {
+    left: 40%;
+    animation-duration: 18s;
+    animation-delay: 5s;
+}
+
+.nieve-fondo span:nth-child(5) {
+    left: 52%;
+    animation-duration: 13s;
+    animation-delay: 2s;
+}
+
+.nieve-fondo span:nth-child(6) {
+    left: 65%;
+    animation-duration: 17s;
+    animation-delay: 4s;
+}
+
+.nieve-fondo span:nth-child(7) {
+    left: 75%;
+    animation-duration: 15s;
+    animation-delay: 1s;
+}
+
+.nieve-fondo span:nth-child(8) {
+    left: 85%;
+    animation-duration: 19s;
+    animation-delay: 6s;
+}
+
+.nieve-fondo span:nth-child(9) {
+    left: 95%;
+    animation-duration: 14s;
+    animation-delay: 3s;
+}
+
+.nieve-fondo span:nth-child(10) {
+    left: 33%;
+    animation-duration: 20s;
+    animation-delay: 7s;
+}
+
+@keyframes caerNieve {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Mantener el contenido delante de la nieve */
+.contenedor {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* FILTROS DEL HISTORIAL */
+
+.filtros-historial {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+.filtros-historial input,
+.filtros-historial select {
+    padding: 11px;
+    border: 1px solid #C9B8E8;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #211638;
+    font-size: 14px;
+}
+
+.filtros-historial input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filtros-historial select {
+    cursor: pointer;
+}
+
+
+/* =====================================
+   TEMA NAVIDAD ELEGANTE - INVENTARIO
+===================================== */
+
+:root {
+    --verde-navidad: #173D2B;
+    --rojo-navidad: #8F2638;
+    --dorado: #D4AF37;
+    --blanco-nieve: #F7F5EF;
+    --negro-bosque: #26332B;
+    --champan: #E8D9B5;
+}
+
+/* Fondo general */
+body {
+    background: var(--blanco-nieve);
+    color: var(--negro-bosque);
+}
+
+/* Menú lateral */
+.menu {
+    background: var(--verde-navidad);
+    color: white;
+}
+
+.menu h2 {
+    color: var(--dorado);
+}
+
+.menu nav a {
+    color: white;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.menu nav a:hover {
+    background: var(--rojo-navidad);
+    color: var(--dorado);
+}
+
+/* Encabezados */
+h1, h2 {
+    color: var(--verde-navidad);
+}
+
+h3 {
+    color: var(--rojo-navidad);
+}
+
+/* Tarjetas */
+.tarjeta {
+    background: white;
+    border: 1px solid var(--champan);
+    border-left: 5px solid var(--dorado);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(23, 61, 43, 0.10);
+}
+
+.tarjeta h3 {
+    color: var(--verde-navidad);
+}
+
+.tarjeta p {
+    color: var(--rojo-navidad);
+}
+
+/* Secciones */
+.productos {
+    background: white;
+    border: 1px solid #E8D9B5;
+    border-radius: 12px;
+}
+
+/* Campos */
+input, select {
+    border: 1px solid #C9B98D;
+    border-radius: 7px;
+    background: white;
+    color: var(--negro-bosque);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--dorado);
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.35);
+}
+
+/* Botones */
+.btn-entrada {
+    background: var(--verde-navidad);
+    color: white;
+}
+
+.btn-salida {
+    background: var(--dorado);
+    color: #26332B;
+}
+
+.btn-eliminar {
+    background: var(--rojo-navidad);
+    color: white;
+}
+
+.btn-reporte {
+    background: var(--verde-navidad);
+    color: var(--dorado);
+    border: 1px solid var(--dorado);
+}
+
+/* Botones generales */
+button {
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+/* Tablas */
+table {
+    background: white;
+}
+
+th {
+    background: var(--verde-navidad);
+    color: var(--dorado);
+}
+
+td {
+    color: var(--negro-bosque);
+    border-bottom: 1px solid #E8D9B5;
+}
+
+tr:hover {
+    background: #F7F2E5;
+}
+
+/* Filtros */
+.filtros-historial input,
+.filtros-historial select {
+    border-color: var(--dorado);
+}
+
+/* Detalles navideños */
+.reportes h2::after {
+    content: " ✨";
+    color: var(--dorado);
+}
+
+h1::after {
+    content: " ❄";
+    color: var(--rojo-navidad);
+}
+
+/* Copitos dorados */
+.nieve-fondo span {
+    color: var(--dorado);
+    opacity: 0.45;
+}
+
+/* ALERTAS DE INVENTARIO */
+
+.alertas-stock {
+    border: 1px solid #D4AF37;
+    border-left: 6px solid #8F2638;
+    background: #FFFDF7;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.alertas-stock h2 {
+    color: #8F2638;
+    margin-bottom: 10px;
+}
+
+#listaAlertas {
+    margin-top: 15px;
+}
+
+#listaAlertas p {
+    background: #F8E9E8;
+    color: #8F2638;
+    border-left: 4px solid #8F2638;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+#listaAlertas:empty {
+    display: none;
+}
+
+/* INDICADORES DE STOCK */
+
+.stock-sin {
+    background: #F5D6D6 !important;
+    color: #8F2638 !important;
+    font-weight: bold;
+}
+
+.stock-bajo {
+    background: #FCE8D5 !important;
+    color: #A64B16 !important;
+    font-weight: bold;
+}
+
+.stock-moderado {
+    background: #FFF3C4 !important;
+    color: #856404 !important;
+    font-weight: bold;
+}
+
+.stock-suficiente {
+    background: #DCEBDD !important;
+    color: #173D2B !important;
+    font-weight: bold;
+}
+/* DISEÑO ADAPTABLE PARA CELULARES Y TABLETAS */
+
+@media screen and (max-width: 768px) {
+
+    .contenedor {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .menu {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .menu nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .contenido {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+    }
+
+    .resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .productos {
+        width: 100%;
+        box-sizing: border-box;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    input,
+    select,
+    button {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+}
+

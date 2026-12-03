@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventario Fácil</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nieve-fondo" aria-hidden="true">
+    <span>❄</span>
+    <span>❅</span>
+    <span>❄</span>
+    <span>❅</span>
+    <span>❄</span>
+    <span>❅</span>
+    <span>❄</span>
+    <span>❅</span>
+    <span>❄</span>
+    <span>❅</span>
+</div>
+
+    <div class="contenedor">
+
+        <!-- Menú lateral -->
+        <aside class="menu">
+            <h2>Inventario Fácil</h2>
+
+           
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#entradas">Entradas</a>
+    <a href="#salidas">Salidas</a>
+    <a href="#reportes">Reportes</a>
+</nav>
+
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="contenido">
+
+            <header id="inicio">
+                <h1>Panel principal</h1>
+                <p>Bienvenido al sistema de control de inventario</p>
+            </header>
+
+            <!-- Resumen del inventario -->
+            <section class="resumen">
+
+                <div class="tarjeta">
+                    <h3>Total de productos</h3>
+                    <p>25</p>
+                </div>
+
+                <div class="tarjeta">
+                    <h3>Unidades disponibles</h3>
+                    <p>150</p>
+                </div>
+
+                <div class="tarjeta">
+                    <h3>Productos con stock bajo</h3>
+                    <p>3</p>
+                </div>
+
+            </section>
+            <section class="productos alertas-stock" id="alertasStock">
+    <h2>⚠️ Alertas de inventario</h2>
+    <p>Productos que necesitan atención por tener pocas unidades.</p>
+
+    <div id="listaAlertas">
+        No hay alertas por el momento.
+    </div>
+</section>
+
+            <!-- Tabla de productos -->
+            
+<section class="productos" id="productos">
+    <h2>Registrar producto</h2>
+
+    <form id="formProducto" class="formulario">
+
+        <input
+            type="text"
+            id="codigo"
+            placeholder="Código del producto"
+            required
+        >
+        <input
+            type="text"
+            id="nombre"
+            placeholder="Nombre del producto"
+            required
+        >
+
+        <input
+            type="number"
+            id="precio"
+            placeholder="Precio"
+            min="0"
+            required
+        >
+
+        <input
+            type="number"
+            id="stock"
+            placeholder="Cantidad"
+            min="0"
+            required
+        >
+
+        <button type="submit">Agregar producto</button>
+
+    </form>
+
+    <h2>Productos registrados</h2>
+
+<input
+    type="text"
+    id="buscador"
+    placeholder="Buscar producto por código o nombre..."
+    class="buscador"
+>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaProductos">
+            <tr>
+                <td>001</td>
+                <td>Taladro</td>
+                <td>C$ 2,500</td>
+                <td>8</td>
+            </tr>
+
+            <tr>
+                <td>002</td>
+                <td>Martillo</td>
+                <td>C$ 350</td>
+                <td>15</td>
+            </tr>
+
+            <tr>
+                <td>003</td>
+                <td>Destornillador</td>
+                <td>C$ 120</td>
+                <td>4</td>
+            </tr>
+        </tbody>
+    </table>
+
+</section>
+
+<section class="productos reportes" id="reportes">
+    <h2>Reportes de inventario</h2>
+
+    <p>
+        Genera un reporte con los productos y las existencias actuales.
+    </p>
+
+    <button id="btnReporte" class="btn-reporte">
+        Descargar reporte
+    </button>
+</section>
+
+<section class="productos" id="entradas">
+    <h2>📥 Entradas de inventario</h2>
+    <p>Registro de productos que han ingresado al inventario.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Cantidad ingresada</th>
+                <th>Stock final</th>
+            </tr>
+        </thead>
+        <tbody id="tablaEntradas"></tbody>
+    </table>
+</section>
+
+<section class="productos" id="salidas">
+    <h2>📤 Salidas de inventario</h2>
+    <p>Registro de productos que han salido del inventario.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Cantidad retirada</th>
+                <th>Stock final</th>
+            </tr>
+        </thead>
+        <tbody id="tablaSalidas"></tbody>
+    </table>
+</section>
+
+<section class="productos" id="historial">
+    <h2>❄ Historial de movimientos</h2>
+    <p>Registro de todas las entradas y salidas realizadas.</p>
+
+<div class="filtros-historial">
+
+    <input
+        type="text"
+        id="buscarMovimiento"
+        placeholder="Buscar por código o producto..."
+    >
+
+    <select id="filtroTipo">
+        <option value="Todos">Todos los movimientos</option>
+        <option value="Entrada">Solo entradas</option>
+        <option value="Salida">Solo salidas</option>
+    </select>
+
+</div>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Movimiento</th>
+                <th>Cantidad</th>
+                <th>Stock final</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaMovimientos">
+        </tbody>
+    </table>
+</section>
+
+
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
